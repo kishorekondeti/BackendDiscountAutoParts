@@ -1,0 +1,146 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowedOrigins: "*"
+            allowedMethods: "*"
+            allowedHeaders: "*"
+      routes:
+        # Auth Service routes (no JWT required)
+        - id: admin-login
+          uri: http://localhost:8081
+          predicates:
+            - Path=/AdminLogin
+        - id: merchant-login
+          uri: http://localhost:8081
+          predicates:
+            - Path=/MerchantLogin
+        - id: customer-login
+          uri: http://localhost:8081
+          predicates:
+            - Path=/CustomerLogin
+
+        # User Service routes
+        - id: customer-registration
+          uri: http://localhost:8082
+          predicates:
+            - Path=/CustomerRegistration
+        - id: add-merchant
+          uri: http://localhost:8082
+          predicates:
+            - Path=/AddMerchant
+        - id: view-merchants
+          uri: http://localhost:8082
+          predicates:
+            - Path=/ViewMerchants
+
+        # Product Service routes
+        - id: add-product
+          uri: http://localhost:8083
+          predicates:
+            - Path=/AddProduct
+        - id: view-products
+          uri: http://localhost:8083
+          predicates:
+            - Path=/ViewProducts
+        - id: add-category
+          uri: http://localhost:8083
+          predicates:
+            - Path=/AddCategory
+        - id: view-categories
+          uri: http://localhost:8083
+          predicates:
+            - Path=/ViewCategories
+        - id: add-subcategory
+          uri: http://localhost:8083
+          predicates:
+            - Path=/AddSubCategory
+        - id: view-subcategories
+          uri: http://localhost:8083
+          predicates:
+            - Path=/ViewSubCategories
+        - id: get-subcategories
+          uri: http://localhost:8083
+          predicates:
+            - Path=/GetSubCategories
+        - id: add-brand
+          uri: http://localhost:8083
+          predicates:
+            - Path=/AddBrand
+        - id: view-brands
+          uri: http://localhost:8083
+          predicates:
+            - Path=/ViewBrands
+
+        # Order Service routes
+        - id: add-to-cart
+          uri: http://localhost:8084
+          predicates:
+            - Path=/AddToCart
+        - id: view-orders
+          uri: http://localhost:8084
+          predicates:
+            - Path=/ViewOrders
+        - id: order-now
+          uri: http://localhost:8084
+          predicates:
+            - Path=/OrderNow
+        - id: dispatch-order
+          uri: http://localhost:8084
+          predicates:
+            - Path=/DispatchOrder
+        - id: delivered
+          uri: http://localhost:8084
+          predicates:
+            - Path=/Delivered
+        - id: remove-product
+          uri: http://localhost:8084
+          predicates:
+            - Path=/RemoveProduct
+        - id: customer-order-count
+          uri: http://localhost:8084
+          predicates:
+            - Path=/getCustomerOrderCount
+
+        # Rating Service routes
+        - id: rating-for-product
+          uri: http://localhost:8085
+          predicates:
+            - Path=/RatingForProduct
+        - id: get-ratings
+          uri: http://localhost:8085
+          predicates:
+            - Path=/GetRatings
+        - id: get-average-rating
+          uri: http://localhost:8085
+          predicates:
+            - Path=/GetAverageRating
+
+        # Discount Service routes
+        - id: add-discount
+          uri: http://localhost:8086
+          predicates:
+            - Path=/addDiscount
+        - id: view-discounts
+          uri: http://localhost:8086
+          predicates:
+            - Path=/viewDiscounts
+        - id: discount-validation
+          uri: http://localhost:8086
+          predicates:
+            - Path=/discountValidation
+
+jwt:
+  secret: doctor
+  public-paths:
+    - /AdminLogin
+    - /MerchantLogin
+    - /CustomerLogin
+    - /CustomerRegistration
