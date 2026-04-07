@@ -123,6 +123,20 @@ spring:
           predicates:
             - Path=/GetAverageRating
 
+        # Payment Service routes
+        - id: create-payment
+          uri: http://localhost:8087
+          predicates:
+            - Path=/createPayment
+        - id: verify-payment
+          uri: http://localhost:8087
+          predicates:
+            - Path=/verifyPayment
+        - id: get-payment-status
+          uri: http://localhost:8087
+          predicates:
+            - Path=/getPaymentStatus
+
         # Discount Service routes
         - id: add-discount
           uri: http://localhost:8086

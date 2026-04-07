@@ -25,6 +25,7 @@
         <module>order-service</module>
         <module>rating-service</module>
         <module>discount-service</module>
+        <module>payment-service</module>
     </modules>
 
     <properties>
